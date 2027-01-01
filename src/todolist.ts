@@ -11,7 +11,6 @@ interface Todo {
 
 let todos: Todo[] = JSON.parse(localStorage.getItem("todos") || "[]");
 
-
 const handleSubmit = (event: Event): void => {
   event.preventDefault();
   const title = TodoValue.value.trim();
@@ -28,11 +27,10 @@ const handleSubmit = (event: Event): void => {
   TodoValue.focus();
 };
 
-
 const addTodoToDom = (todo: Todo): void => {
   const li = document.createElement("li");
   li.dataset.id = todo.id;
-  
+
   const title = document.createElement("span");
   title.textContent = todo.title;
 
@@ -51,11 +49,9 @@ const addTodoToDom = (todo: Todo): void => {
   todoList.append(li);
 };
 
-
 const saveTodoInLocalStorage = (): void => {
   localStorage.setItem("todos", JSON.stringify(todos));
 };
-
 
 const removeTodo = (todoID: string): void => {
   todos = todos.filter((todo) => todo.id !== todoID);
@@ -64,13 +60,11 @@ const removeTodo = (todoID: string): void => {
   todos.forEach((todo) => addTodoToDom(todo));
 };
 
-
 const handleClearTodos = (): void => {
   todos = [];
   todoList.innerHTML = "";
   saveTodoInLocalStorage();
 };
-
 
 addTodo.addEventListener("click", handleSubmit);
 
